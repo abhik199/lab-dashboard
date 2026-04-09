@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – PROJECT LAB Dashboard</title>
+  <meta name="description" content="Secure admin login for PROJECT LAB Management Dashboard" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+  <div class="login-bg">
+    <div class="grid-overlay"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <div class="logo-icon">
+            <i class="fas fa-flask"></i>
+          </div>
+          <h1>PROJECT LAB</h1>
+          <p class="subtitle">Lab Management Control System</p>
+          <div class="lab-badge">
+            <i class="fas fa-user-shield"></i>
+            <span>Admin Portal</span>
+          </div>
+        </div>
+
+        <form id="loginForm" class="login-form" autocomplete="off">
+          <div class="form-group">
+            <label for="username"><i class="fas fa-user"></i> Username</label>
+            <div class="input-wrapper">
+              <input type="text" id="username" name="username" placeholder="Enter username" required autocomplete="off" />
+              <span class="input-glow"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password"><i class="fas fa-lock"></i> Password</label>
+            <div class="input-wrapper">
+              <input type="password" id="password" name="password" placeholder="Enter password" required />
+              <button type="button" class="toggle-pwd" id="togglePwd" tabindex="-1">
+                <i class="fas fa-eye"></i>
+              </button>
+              <span class="input-glow"></span>
+            </div>
+          </div>
+
+          <div id="loginError" class="login-error hidden">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span id="loginMsg">Invalid credentials</span>
+          </div>
+
+          <button type="submit" id="loginBtn" class="login-btn">
+            <span class="btn-text"><i class="fas fa-sign-in-alt"></i> Sign In</span>
+            <span class="btn-loader hidden"><i class="fas fa-spinner fa-spin"></i> Authenticating...</span>
+          </button>
+        </form>
+
+        <div class="login-footer">
+          <div class="info-row">
+            <i class="fas fa-desktop"></i>
+            <span>Total Systems: <strong>30</strong></span>
+          </div>
+          <div class="info-row">
+            <i class="fas fa-user-tie"></i>
+            <span>Lab Incharge: <strong>Abhishek Kirar</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-tagline">
+        <span>CSE Department &bull; PROJECT LAB &bull; Secure Access</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT LAB – Management Dashboard</title>
+  <meta name="description" content="Centralized smart dashboard to monitor and control all 30 systems in PROJECT LAB" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<!-- SIDEBAR BACKDROP (mobile overlay) -->
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<!-- ALERT POPUP -->
+<div id="alertPopup" class="alert-popup hidden">
+  <div class="alert-popup-inner">
+    <div class="alert-icon"><i class="fas fa-exclamation-triangle"></i></div>
+    <div class="alert-content">
+      <h4 id="alertTitle">System Alert</h4>
+      <p id="alertMessage">A system event occurred.</p>
+    </div>
+    <button class="alert-close" id="closeAlert"><i class="fas fa-times"></i></button>
+  </div>
+</div>
+
+<!-- NOTIFICATION BELL PANEL -->
+<div id="notifPanel" class="notif-panel hidden">
+  <div class="notif-panel-header">
+    <span><i class="fas fa-bell"></i> Notifications</span>
+    <button id="clearNotifs" class="notif-clear">Clear All</button>
+  </div>
+  <div id="notifList" class="notif-list">
+    <div class="notif-empty">No notifications yet</div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-flask"></i></div>
+    <div class="brand-text">
+      <span class="brand-name">PROJECT LAB</span>
+      <span class="brand-sub">Control Dashboard</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">MAIN</div>
+    <a href="#" class="nav-item active" data-section="dashboard" id="nav-dashboard">
+      <i class="fas fa-tachometer-alt"></i><span>Dashboard</span>
+    </a>
+    <a href="#" class="nav-item" data-section="systems" id="nav-systems">
+      <i class="fas fa-desktop"></i><span>System Control</span>
+      <span class="nav-badge" id="onlineBadge">0</span>
+    </a>
+    <a href="#" class="nav-item" data-section="software" id="nav-software">
+      <i class="fas fa-cube"></i><span>Software</span>
+    </a>
+    <a href="#" class="nav-item" data-section="devices" id="nav-devices">
+      <i class="fas fa-keyboard"></i><span>Device Status</span>
+    </a>
+
+    <div class="nav-section-label">ANALYTICS</div>
+    <a href="#" class="nav-item" data-section="analytics" id="nav-analytics">
+      <i class="fas fa-chart-line"></i><span>Analytics</span>
+    </a>
+    <a href="#" class="nav-item" data-section="reports" id="nav-reports">
+      <i class="fas fa-file-excel"></i><span>Weekly Report</span>
+    </a>
+    <a href="#" class="nav-item" data-section="alerts" id="nav-alerts">
+      <i class="fas fa-bell"></i><span>Alert Log</span>
+      <span class="nav-badge alert-badge" id="alertBadgeNav">0</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-info">
+      <div class="user-avatar"><i class="fas fa-user-shield"></i></div>
+      <div>
+        <div class="user-name" id="sidebarUser">Admin</div>
+        <div class="user-role">Lab Incharge</div>
+      </div>
+    </div>
+    <button class="logout-btn" id="logoutBtn" title="Logout">
+      <i class="fas fa-sign-out-alt"></i>
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div class="main-content" id="mainContent">
+  <!-- TOP NAVBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title">
+        <h2 id="pageTitle">Dashboard Overview</h2>
+        <span class="breadcrumb">PROJECT LAB &rsaquo; <span id="breadcrumbSub">Overview</span></span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="live-indicator">
+        <span class="live-dot"></span>
+        <span>LIVE</span>
+      </div>
+      <div class="topbar-time" id="topbarTime">--:--:--</div>
+      <button class="notif-btn" id="notifBtn">
+        <i class="fas fa-bell"></i>
+        <span class="notif-count hidden" id="notifCount">0</span>
+      </button>
+      <button class="topbar-logout" id="topbarLogout" title="Logout">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== SECTION: DASHBOARD ===== -->
+  <section class="section active" id="section-dashboard">
+    <div class="section-header">
+      <h3><i class="fas fa-tachometer-alt"></i> Lab Overview</h3>
+      <div class="header-subtitle">CSE / PROJECT LAB &bull; Incharge: Abhishek Kirar</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card total">
+        <div class="stat-icon"><i class="fas fa-desktop"></i></div>
+        <div class="stat-info">
+          <div class="stat-value" id="statTotal">30</div>
+          <div class="stat-label">Total Systems</div>
+        </div>
+        <div class="stat-trend"><i class="fas fa-server"></i></div>
+      </div>
+      <div class="stat-card online">
+        <div class="stat-icon"><i class="fas fa-wifi"></i></div>
+        <div class="stat-info">
+          <div class="stat-value" id="statOnline">0</div>
+          <div class="stat-label">Online</div>
+        </div>
+        <div class="stat-trend up"><i class="fas fa-arrow-up"></i></div>
+      </div>
+      <div class="stat-card offline">
+        <div class="stat-icon"><i class="fas fa-plug-circle-xmark"></i></div>
+        <div class="stat-info">
+          <div class="stat-value" id="statOffline">0</div>
+          <div class="stat-label">Offline</div>
+        </div>
+        <div class="stat-trend down"><i class="fas fa-arrow-down"></i></div>
+      </div>
+      <div class="stat-card maintenance">
+        <div class="stat-icon"><i class="fas fa-wrench"></i></div>
+        <div class="stat-info">
+          <div class="stat-value" id="statMaintenance">0</div>
+          <div class="stat-label">Need Maintenance</div>
+        </div>
+        <div class="stat-trend warn"><i class="fas fa-exclamation"></i></div>
+      </div>
+      <div class="stat-card software">
+        <div class="stat-icon"><i class="fas fa-cube"></i></div>
+        <div class="stat-info">
+          <div class="stat-value" id="statSoftware">0</div>
+          <div class="stat-label">Total Software</div>
+        </div>
+        <div class="stat-trend"><i class="fas fa-layer-group"></i></div>
+      </div>
+      <div class="stat-card keyboard">
+        <div class="stat-icon"><i class="fas fa-keyboard"></i></div>
+        <div class="stat-info">
+          <div class="stat-value" id="statKeyboard">0</div>
+          <div class="stat-label">Keyboard Disc.</div>
+        </div>
+        <div class="stat-trend warn"><i class="fas fa-unlink"></i></div>
+      </div>
+      <div class="stat-card mouse">
+        <div class="stat-icon"><i class="fas fa-computer-mouse"></i></div>
+        <div class="stat-info">
+          <div class="stat-value" id="statMouse">0</div>
+          <div class="stat-label">Mouse Disc.</div>
+        </div>
+        <div class="stat-trend warn"><i class="fas fa-unlink"></i></div>
+      </div>
+    </div>
+
+    <!-- Mini system grid -->
+    <div class="section-header" style="margin-top:28px">
+      <h3><i class="fas fa-th"></i> System Status Grid</h3>
+    </div>
+    <div class="mini-system-grid" id="miniSystemGrid"></div>
+  </section>
+
+  <!-- ===== SECTION: SYSTEM CONTROL ===== -->
+  <section class="section" id="section-systems">
+    <div class="section-header">
+      <h3><i class="fas fa-desktop"></i> System Control Panel</h3>
+      <div class="section-actions">
+        <input type="text" id="systemSearch" class="search-input" placeholder="&#xf002; Search systems..." />
+        <select id="systemFilter" class="filter-select">
+          <option value="all">All Systems</option>
+          <option value="online">Online Only</option>
+          <option value="offline">Offline Only</option>
+        </select>
+      </div>
+    </div>
+    <div class="system-cards-grid" id="systemCardsGrid"></div>
+  </section>
+
+  <!-- ===== SECTION: SOFTWARE ===== -->
+  <section class="section" id="section-software">
+    <div class="section-header">
+      <h3><i class="fas fa-cube"></i> Software Management</h3>
+      <div class="section-actions">
+        <div class="bulk-uninstall-row">
+          <input type="text" id="bulkSoftwareName" class="search-input" placeholder="Software name for bulk uninstall..." />
+          <button class="btn-danger" id="bulkUninstallBtn"><i class="fas fa-trash"></i> Bulk Uninstall</button>
+        </div>
+      </div>
+    </div>
+    <div id="softwareTableContainer"></div>
+  </section>
+
+  <!-- ===== SECTION: DEVICES ===== -->
+  <section class="section" id="section-devices">
+    <div class="section-header">
+      <h3><i class="fas fa-keyboard"></i> Device Status Monitor</h3>
+    </div>
+    <div class="device-table-wrapper">
+      <table class="data-table" id="deviceTable">
+        <thead>
+          <tr>
+            <th>System</th>
+            <th>System ID</th>
+            <th>IP Address</th>
+            <th><i class="fas fa-keyboard"></i> Keyboard</th>
+            <th><i class="fas fa-computer-mouse"></i> Mouse</th>
+            <th><i class="fas fa-usb"></i> USB</th>
+            <th><i class="fas fa-network-wired"></i> Network</th>
+          </tr>
+        </thead>
+        <tbody id="deviceTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: ANALYTICS ===== -->
+  <section class="section" id="section-analytics">
+    <div class="section-header">
+      <h3><i class="fas fa-chart-line"></i> Analytics & Performance</h3>
+    </div>
+    <div class="analytics-grid">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h4><i class="fas fa-signal"></i> System Uptime %</h4>
+        </div>
+        <canvas id="chartUptime" height="220"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h4><i class="fas fa-exclamation-circle"></i> Issue Frequency</h4>
+        </div>
+        <canvas id="chartIssues" height="220"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h4><i class="fas fa-tachometer-alt"></i> CPU & RAM Performance</h4>
+        </div>
+        <canvas id="chartPerformance" height="220"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h4><i class="fas fa-layer-group"></i> Software per System</h4>
+        </div>
+        <canvas id="chartSoftware" height="220"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: REPORTS ===== -->
+  <section class="section" id="section-reports">
+    <div class="section-header">
+      <h3><i class="fas fa-file-excel"></i> Weekly Report</h3>
+    </div>
+    <div class="report-card">
+      <div class="report-icon"><i class="fas fa-file-excel"></i></div>
+      <div class="report-info">
+        <h3>Download Weekly Excel Report</h3>
+        <p>Includes system uptime, maintenance issues, offline duration, software inventory, and device disconnect logs for all <strong>30 systems</strong>.</p>
+        <div class="report-meta">
+          <span><i class="fas fa-calendar"></i> Report Period: Last 7 days</span>
+          <span><i class="fas fa-layer-group"></i> 4 Sheets Included</span>
+          <span><i class="fas fa-desktop"></i> All 30 Systems</span>
+        </div>
+      </div>
+      <a id="downloadReportBtn" class="btn-download" href="/api/reports/weekly" target="_blank">
+        <i class="fas fa-download"></i> Download Weekly Excel Report (.xlsx)
+      </a>
+    </div>
+    <div class="report-sheets-info">
+      <div class="sheet-info-card">
+        <i class="fas fa-desktop"></i>
+        <h5>System Overview</h5>
+        <p>All 30 systems with status, usage metrics, and device info</p>
+      </div>
+      <div class="sheet-info-card">
+        <i class="fas fa-wrench"></i>
+        <h5>Maintenance & Issues</h5>
+        <p>Detailed issue logs and maintenance history per system</p>
+      </div>
+      <div class="sheet-info-card">
+        <i class="fas fa-cube"></i>
+        <h5>Software Inventory</h5>
+        <p>Complete list of installed software across all systems</p>
+      </div>
+      <div class="sheet-info-card">
+        <i class="fas fa-keyboard"></i>
+        <h5>Device Status Log</h5>
+        <p>Keyboard, mouse, USB and network status for each system</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: ALERTS ===== -->
+  <section class="section" id="section-alerts">
+    <div class="section-header">
+      <h3><i class="fas fa-bell"></i> Alert Log</h3>
+      <div class="section-actions">
+        <div class="buzzer-toggle">
+          <label class="toggle-switch">
+            <input type="checkbox" id="buzzerToggle" checked />
+            <span class="toggle-slider"></span>
+          </label>
+          <span><i class="fas fa-volume-up"></i> Buzzer Sound</span>
+        </div>
+        <button class="btn-secondary" id="clearAlertsBtn"><i class="fas fa-trash"></i> Clear All</button>
+      </div>
+    </div>
+    <div id="alertLogContainer">
+      <div class="empty-state"><i class="fas fa-check-circle"></i><p>No alerts yet. All systems normal.</p></div>
+    </div>
+  </section>
+
+</div><!-- end main-content -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
